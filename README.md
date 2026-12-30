@@ -1,64 +1,55 @@
-<p align="center"><img src="IronSuite.png" width="108" alt="IronSuite shield"></p>
+<p align="center"><img src="src/main/resources/IronSuite.png" width="112" alt="IronSuite shield"></p>
 
-# IronSuite · Offline edition
+# IronSuite
 
-Compare two pieces of text, explain the changes in your own notes, and save a plain-text report. The same Java source runs on Windows and Kali Linux.
+A Windows x64 and Kali Linux amd64 desktop workspace for HTTP debugging, local testing and reporting.
 
-This repository contains a standalone edition adapted from IronSuite's desktop comparer. It includes the comparison workspace, session notes and report export. The full network testing suite and its installers are outside this edition.
+## Install on Kali Linux amd64
 
-## Quick start
+Download the Debian package from Releases. In the download folder run
 
-1. On this repository page, select **Code → Download ZIP** and extract the entire ZIP.
-2. Install a desktop **JDK 17 or newer** for your operating system. A JDK includes the compiler needed to run the Java source file.
-3. Choose the instructions below. Keep the launcher, Java source and logo in the same directory.
-
-### Windows
-
-Install a Windows x64 JDK such as [Eclipse Temurin](https://adoptium.net/temurin/releases/) and make sure Java is on PATH. Open a new terminal and run `java -version` to check. Double-click **Start-Windows.bat** in the extracted folder.
-
-To create a shortcut, right-click the launcher and choose **Show more options → Send to → Desktop (create shortcut)**. Keep the original folder in place.
-
-### Kali Linux
-
-Open a terminal in the extracted folder from a graphical desktop session. Install the desktop JDK if needed.
-
-```sh
+~~~sh
 sudo apt update
-sudo apt install default-jdk
-java -version
-sh Start-Linux.sh
-```
+sudo apt install ./ironsuite_2.1.0-1_amd64.deb
+ironsuite --check
+~~~
 
-Run IronSuite as your normal user. To launch the script directly, run `chmod +x Start-Linux.sh` once and then `./Start-Linux.sh`.
+Open **IronSuite** from the application menu or run **ironsuite** in a terminal as your regular user. To uninstall, run **sudo apt remove ironsuite**.
 
-## Compare your first two texts
+For a portable installation choose the Linux archive instead. Extract it inside your home directory and run
 
-Paste this into **Original** and **Revised** respectively.
+~~~sh
+sudo apt install default-jre
+tar -xzf IronSuite-2.1.0-Linux-x64.tar.gz
+cd IronSuite
+./run.sh --check
+./run.sh
+~~~
 
-| Original | Revised |
-| --- | --- |
-| Project Iris | Project Iris |
-| Status draft | Status ready |
+Linux requires a graphical Java 17+ runtime and X11 or XWayland. The launcher check verifies Java and the JAR path. It does not open the GUI. The Windows ZIP bundles Java.
 
-1. Choose **Lines** and click **Compare**. The unchanged project name stays unmarked. The old status starts with `[-]` and its replacement starts with `[+]`.
-2. Select **16-byte hex** and click **Compare** to inspect UTF-8 representations. Each row starts with a hexadecimal offset. This mode converts the pasted text to UTF-8, so it cannot recover the original encoding of a file.
-3. Open **Notes** and enter a reason for the change. Switching tabs keeps notes in memory.
-4. Select **Save report**, choose a folder and confirm the filename. IronSuite recalculates the comparison and saves it with the notes as UTF-8 text.
+Each OS uses its own user profile, database and certificate. Do not share private keys or open a live database from both operating systems.
 
-Rows are compared by position. Inserting a line can mark subsequent rows as changed. The workspace does not automatically save inputs or reopen a previous session.
+## Run on Windows x64
 
-## Privacy
+1. Open **Releases** and download the Windows x64 ZIP attached to the release.
+2. Use **Extract All** and choose a permanent folder.
+3. Double-click **IronSuite.exe**. The matching Java runtime is included. Keep the app and runtime folders beside the executable.
+4. For a desktop icon, double-click **Create Desktop Shortcut.vbs** in the extracted folder. Alternatively, right-click the EXE and choose **Show more options > Send to > Desktop (create shortcut)**.
 
-The application runs locally. It does not require a login, network connection, proxy configuration or certificate. Reports include unchanged lines, changed text and notes. Review the entire report before sharing it. See [SECURITY.md](SECURITY.md).
+The listener starts on 127.0.0.1 port 8080 by default. The launcher does not change the Windows proxy or install certificates. Local history and certificates stay in the current user's .ironsuite folder. Only test systems you have permission to test.
 
-## Troubleshooting
+## Build a Windows release
 
-| Symptom | What to check |
-| --- | --- |
-| Java command missing | Install the desktop JDK and reopen your terminal. |
-| No compiler or unsupported source | Check that both `java -version` and `javac -version` report 17 or newer. |
-| No window on Linux | Open a terminal in a graphical desktop session with X11 or XWayland. |
-| Missing file or icon | Extract all files together and launch from the extracted directory. |
-| The output looks stale | Click **Compare** after editing the inputs or changing the mode. |
+Use a maintained Windows x64 JDK 17 and Maven with JAVA_HOME set to the JDK folder. From the project folder, run the following commands in PowerShell.
 
-For a terminal-only check, run `java IronSuite.java --check` in the project folder. It validates the comparison logic without opening a window. The Java check has run on Windows. Native Kali desktop testing is pending.
+~~~powershell
+mvn clean package -DskipTests
+.\package-windows.ps1
+~~~
+
+The packaging script includes only the application JAR, runtime, icon, instructions and shortcut helper. Attach the ZIP and matching .sha256 from dist to a GitHub Release. GitHub's automatic source archive does not include the executable. Check dependency licenses and notices before public distribution.
+
+## Build Linux packages on Windows or Linux
+
+After building the shaded JAR, run **python3 package-linux.py** on Linux or **python package-linux.py** on Windows with Python 3.10 or newer. No third-party Python packages are required. Upload the .deb and .tar.gz with their SHA-256 files from dist to the same release as the Windows ZIP. Review the maintainer contact and licensing before publishing.

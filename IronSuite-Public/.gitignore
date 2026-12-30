@@ -1,0 +1,9 @@
+# Deny by default. Only reviewed public files belong in this repository.
+*
+!/.gitignore
+!/README.md
+!/SECURITY.md
+!/IronSuite.java
+!/IronSuite.png
+!/Start-Windows.bat
+!/Start-Linux.sh

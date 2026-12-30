@@ -1,0 +1,251 @@
+[
+  {
+    "id": "missing-x-frame-options",
+    "name": "Missing X-Frame-Options Header",
+    "description": "The response does not include an X-Frame-Options header, which can allow clickjacking attacks where an attacker embeds the page in a malicious iframe.",
+    "severity": "MEDIUM",
+    "confidence": "CERTAIN",
+    "type": "header_missing",
+    "check": {
+      "header": "X-Frame-Options"
+    },
+    "remediation": "Add the X-Frame-Options header with a value of 'DENY' or 'SAMEORIGIN' to all responses. For modern browsers, also consider using the Content-Security-Policy 'frame-ancestors' directive."
+  },
+  {
+    "id": "missing-x-content-type-options",
+    "name": "Missing X-Content-Type-Options Header",
+    "description": "The response does not include an X-Content-Type-Options header, which can allow MIME-type sniffing attacks where the browser interprets files as a different content type.",
+    "severity": "LOW",
+    "confidence": "CERTAIN",
+    "type": "header_missing",
+    "check": {
+      "header": "X-Content-Type-Options"
+    },
+    "remediation": "Add the X-Content-Type-Options header with a value of 'nosniff' to all responses. This prevents browsers from MIME-sniffing and forces them to respect the declared Content-Type."
+  },
+  {
+    "id": "missing-strict-transport-security",
+    "name": "Missing Strict-Transport-Security Header",
+    "description": "The HTTPS response does not include a Strict-Transport-Security (HSTS) header, leaving users vulnerable to SSL stripping and protocol downgrade attacks.",
+    "severity": "HIGH",
+    "confidence": "CERTAIN",
+    "type": "header_missing",
+    "check": {
+      "header": "Strict-Transport-Security",
+      "condition": "https_only"
+    },
+    "remediation": "Add the Strict-Transport-Security header with a minimum max-age of 31536000 (one year). Consider including 'includeSubDomains' and 'preload' directives. Example: 'Strict-Transport-Security: max-age=31536000; includeSubDomains; preload'."
+  },
+  {
+    "id": "missing-content-security-policy",
+    "name": "Missing Content-Security-Policy Header",
+    "description": "The response does not include a Content-Security-Policy header, which is a critical defense-in-depth mechanism against XSS, data injection, and clickjacking attacks.",
+    "severity": "MEDIUM",
+    "confidence": "CERTAIN",
+    "type": "header_missing",
+    "check": {
+      "header": "Content-Security-Policy"
+    },
+    "remediation": "Implement a Content-Security-Policy header that restricts the sources of scripts, styles, images, and other resources. Start with a report-only policy to identify violations before enforcing: 'Content-Security-Policy-Report-Only: default-src 'self''. Gradually tighten the policy to eliminate 'unsafe-inline' and 'unsafe-eval'."
+  },
+  {
+    "id": "missing-x-xss-protection",
+    "name": "Missing X-XSS-Protection Header",
+    "description": "The response does not include an X-XSS-Protection header. While this header is deprecated in modern browsers in favor of CSP, its absence may leave older browsers unprotected.",
+    "severity": "LOW",
+    "confidence": "CERTAIN",
+    "type": "header_missing",
+    "check": {
+      "header": "X-XSS-Protection"
+    },
+    "remediation": "Add the X-XSS-Protection header with a value of '0' (to disable the buggy XSS Auditor) or implement a robust Content-Security-Policy instead. Note: Chrome and Edge have removed their XSS Auditor, making CSP the preferred defense."
+  },
+  {
+    "id": "missing-referrer-policy",
+    "name": "Missing Referrer-Policy Header",
+    "description": "The response does not include a Referrer-Policy header, which controls how much referrer information is sent with requests. Sensitive information in URLs could leak to third-party sites.",
+    "severity": "LOW",
+    "confidence": "CERTAIN",
+    "type": "header_missing",
+    "check": {
+      "header": "Referrer-Policy"
+    },
+    "remediation": "Add the Referrer-Policy header with a restrictive value such as 'strict-origin-when-cross-origin', 'no-referrer-when-downgrade', or 'no-referrer' depending on your application's requirements."
+  },
+  {
+    "id": "missing-permissions-policy",
+    "name": "Missing Permissions-Policy Header",
+    "description": "The response does not include a Permissions-Policy (formerly Feature-Policy) header, which controls access to browser features like camera, microphone, geolocation, and more.",
+    "severity": "LOW",
+    "confidence": "CERTAIN",
+    "type": "header_missing",
+    "check": {
+      "header": "Permissions-Policy"
+    },
+    "remediation": "Add the Permissions-Policy header to restrict browser feature access. Example: 'Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()'."
+  },
+  {
+    "id": "cookie-missing-secure-flag",
+    "name": "Cookie Without Secure Flag",
+    "description": "A cookie is set without the Secure flag, meaning it can be transmitted over unencrypted HTTP connections, potentially exposing session tokens or sensitive data to network attackers.",
+    "severity": "MEDIUM",
+    "confidence": "CERTAIN",
+    "type": "cookie_flag",
+    "check": {
+      "flag": "Secure",
+      "present": false
+    },
+    "remediation": "Add the 'Secure' flag to all cookies, especially session cookies and authentication tokens. This ensures cookies are only transmitted over HTTPS connections. In most frameworks, this can be configured globally."
+  },
+  {
+    "id": "cookie-missing-httponly-flag",
+    "name": "Cookie Without HttpOnly Flag",
+    "description": "A cookie is set without the HttpOnly flag, making it accessible via JavaScript. If the application is vulnerable to XSS, an attacker could steal the cookie value using document.cookie.",
+    "severity": "MEDIUM",
+    "confidence": "CERTAIN",
+    "type": "cookie_flag",
+    "check": {
+      "flag": "HttpOnly",
+      "present": false
+    },
+    "remediation": "Add the 'HttpOnly' flag to all cookies that do not need to be accessed by client-side JavaScript. This is especially critical for session identifiers and authentication tokens."
+  },
+  {
+    "id": "cookie-missing-samesite",
+    "name": "Cookie Without SameSite Attribute",
+    "description": "A cookie is set without a SameSite attribute, potentially making the application vulnerable to Cross-Site Request Forgery (CSRF) attacks in browsers that default to 'None'.",
+    "severity": "MEDIUM",
+    "confidence": "FIRM",
+    "type": "cookie_flag",
+    "check": {
+      "flag": "SameSite",
+      "present": false
+    },
+    "remediation": "Add the SameSite attribute to all cookies. Use 'SameSite=Strict' for maximum protection, 'SameSite=Lax' for a balance of security and usability, or 'SameSite=None; Secure' only when cross-site access is required."
+  },
+  {
+    "id": "server-version-disclosure",
+    "name": "Server Version Disclosure",
+    "description": "The Server response header discloses the web server software and version number, providing attackers with information useful for identifying known vulnerabilities.",
+    "severity": "LOW",
+    "confidence": "CERTAIN",
+    "type": "header_value",
+    "check": {
+      "header": "Server",
+      "regex": "(?:Apache|nginx|Microsoft-IIS|LiteSpeed|Tomcat|Jetty|Caddy|lighttpd|openresty|gunicorn|Werkzeug)[/ ][\\d.]+"
+    },
+    "remediation": "Configure the web server to suppress or generalize the Server header. For Apache, use 'ServerTokens Prod'. For Nginx, use 'server_tokens off'. For IIS, use URL Rewrite rules or remove the header entirely."
+  },
+  {
+    "id": "x-powered-by-disclosure",
+    "name": "X-Powered-By Information Disclosure",
+    "description": "The X-Powered-By header reveals the technology stack (e.g., PHP version, ASP.NET, Express), helping attackers fingerprint the application and identify version-specific vulnerabilities.",
+    "severity": "LOW",
+    "confidence": "CERTAIN",
+    "type": "header_value",
+    "check": {
+      "header": "X-Powered-By",
+      "regex": ".+"
+    },
+    "remediation": "Remove the X-Powered-By header entirely. In PHP, set 'expose_php = Off' in php.ini. In Express.js, use app.disable('x-powered-by') or the Helmet middleware. In ASP.NET, remove via web.config customHeaders."
+  },
+  {
+    "id": "stack-trace-disclosure",
+    "name": "Stack Trace Information Disclosure",
+    "description": "The response body contains what appears to be a stack trace or detailed error message, which can reveal internal application structure, file paths, library versions, and other sensitive implementation details.",
+    "severity": "MEDIUM",
+    "confidence": "FIRM",
+    "type": "body_pattern",
+    "check": {
+      "patterns": [
+        "at\\s+[\\w$.]+\\([\\w]+\\.java:\\d+\\)",
+        "Traceback \\(most recent call last\\)",
+        "at\\s+[\\w.]+\\s+in\\s+[A-Z]:\\\\[\\w\\\\]+\\.cs:line\\s+\\d+",
+        "Fatal error:.*in\\s+/[\\w/]+\\.php\\s+on\\s+line\\s+\\d+",
+        "\\bRuntimeError\\b|\\bTypeError\\b|\\bValueError\\b|\\bAttributeError\\b",
+        "\\bNullPointerException\\b|\\bClassNotFoundException\\b|\\bSQLException\\b",
+        "\\bSystem\\.NullReferenceException\\b|\\bSystem\\.InvalidOperationException\\b"
+      ]
+    },
+    "remediation": "Configure the application to display generic error pages in production. Disable detailed error messages and stack traces. In Java, configure proper exception handling. In .NET, set customErrors mode='On'. In PHP, set display_errors=Off. Log detailed errors server-side only."
+  },
+  {
+    "id": "internal-ip-disclosure",
+    "name": "Internal IP Address Disclosure",
+    "description": "The response contains what appears to be an internal/private IP address (RFC 1918), which reveals information about the internal network topology and can aid further attacks.",
+    "severity": "LOW",
+    "confidence": "FIRM",
+    "type": "body_pattern",
+    "check": {
+      "patterns": [
+        "(?:^|[\\s\"'=])(?:10\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}|172\\.(?:1[6-9]|2\\d|3[01])\\.\\d{1,3}\\.\\d{1,3}|192\\.168\\.\\d{1,3}\\.\\d{1,3})(?:[\\s\"'<]|$)"
+      ]
+    },
+    "remediation": "Review the application and server configuration to prevent internal IP addresses from appearing in responses. Check headers, error messages, comments, and HTML source. Ensure reverse proxies strip internal addressing information."
+  },
+  {
+    "id": "email-address-disclosure",
+    "name": "Email Address Disclosure",
+    "description": "The response body contains one or more email addresses. While not always a vulnerability, disclosed email addresses can be used for phishing, social engineering, or credential stuffing attacks.",
+    "severity": "INFO",
+    "confidence": "TENTATIVE",
+    "type": "body_pattern",
+    "check": {
+      "patterns": [
+        "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}"
+      ],
+      "exclude_content_types": ["application/javascript", "text/css"]
+    },
+    "remediation": "Review whether email addresses in the response are intentionally exposed. Obfuscate email addresses where possible, use contact forms instead of displaying email addresses directly, and consider using CAPTCHA-protected contact forms."
+  },
+  {
+    "id": "debug-information-disclosure",
+    "name": "Debug Information Disclosure",
+    "description": "The response appears to contain debugging information such as debug parameters, verbose error output, or development environment markers that should not be present in production.",
+    "severity": "MEDIUM",
+    "confidence": "FIRM",
+    "type": "body_pattern",
+    "check": {
+      "patterns": [
+        "\\bDEBUG\\s*=\\s*True\\b",
+        "\\bdebug\\s*mode\\s*(is\\s+)?(on|enabled)\\b",
+        "Django Debug Toolbar",
+        "\\bXDEBUG_SESSION\\b",
+        "\\bSQLSTATE\\[",
+        "You are seeing this error because you have.*DEBUG\\s*=\\s*True",
+        "\\bvar_dump\\(|\\bprint_r\\(|\\bphpinfo\\(\\)"
+      ]
+    },
+    "remediation": "Ensure all debugging features, verbose error reporting, and development tools are disabled in production environments. Set DEBUG=False (Django), display_errors=Off (PHP), and remove any debug middleware or toolbars."
+  },
+  {
+    "id": "mixed-content-warning",
+    "name": "Mixed Content Resources",
+    "description": "The HTTPS page loads resources (scripts, stylesheets, images, iframes) over insecure HTTP connections, which can be intercepted and modified by network attackers, potentially compromising the security of the entire page.",
+    "severity": "MEDIUM",
+    "confidence": "FIRM",
+    "type": "body_pattern",
+    "check": {
+      "patterns": [
+        "<(?:script|link|img|iframe|embed|object|source|video|audio)\\s[^>]*(?:src|href|action)\\s*=\\s*[\"']http://[^\"']+"
+      ],
+      "condition": "https_only"
+    },
+    "remediation": "Ensure all resources are loaded over HTTPS. Use protocol-relative URLs (//example.com) or HTTPS URLs. Implement Content-Security-Policy with 'upgrade-insecure-requests' directive. Audit all embedded resources and update references."
+  },
+  {
+    "id": "insecure-form-action",
+    "name": "Form Submitting to Insecure Endpoint",
+    "description": "An HTML form on an HTTPS page has an action attribute pointing to an HTTP URL, which would transmit form data including potential credentials over an unencrypted connection.",
+    "severity": "HIGH",
+    "confidence": "CERTAIN",
+    "type": "body_pattern",
+    "check": {
+      "patterns": [
+        "<form[^>]*action\\s*=\\s*[\"']http://[^\"']+"
+      ],
+      "condition": "https_only"
+    },
+    "remediation": "Update all form action attributes to use HTTPS URLs. Implement HSTS to prevent protocol downgrades. Audit all forms in the application, especially login and registration forms, to ensure they submit data securely."
+  }
+]

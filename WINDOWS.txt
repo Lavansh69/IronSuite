@@ -1,0 +1,12 @@
+IronSuite 2.1.0 for Windows x64
+
+1. Extract the entire ZIP to a folder you plan to keep.
+2. Double-click IronSuite.exe. Keep the app and runtime folders beside it.
+3. Optionally double-click Create Desktop Shortcut.vbs. If Windows Script Host
+   is unavailable, right-click IronSuite.exe, then Show more options, Send to,
+   Desktop (create shortcut). Recreate the shortcut if you move the folder.
+
+The app starts a local listener on 127.0.0.1:8080 by default. It does not
+install a trusted certificate or change Windows proxy settings automatically.
+Project history is stored under %USERPROFILE%\.ironsuite. Keep this private.
+Use only with systems and traffic you are authorized to test.

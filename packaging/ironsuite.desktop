@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=IronSuite
+Comment=HTTP debugging and local test workspace
+Exec=/usr/bin/ironsuite
+TryExec=/usr/bin/ironsuite
+Icon=ironsuite
+Terminal=false
+Categories=Development;Network;
+Keywords=HTTP;Debugging;Reports;

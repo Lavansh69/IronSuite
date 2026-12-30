@@ -1,0 +1,361 @@
+[
+  {
+    "name": "Apache",
+    "category": "server",
+    "patterns": [
+      { "type": "header", "key": "Server", "regex": "Apache" }
+    ],
+    "version_regex": "Apache[/ ]([\\d.]+)"
+  },
+  {
+    "name": "Nginx",
+    "category": "server",
+    "patterns": [
+      { "type": "header", "key": "Server", "regex": "nginx" }
+    ],
+    "version_regex": "nginx[/ ]([\\d.]+)"
+  },
+  {
+    "name": "Microsoft IIS",
+    "category": "server",
+    "patterns": [
+      { "type": "header", "key": "Server", "regex": "Microsoft-IIS" }
+    ],
+    "version_regex": "Microsoft-IIS/([\\d.]+)"
+  },
+  {
+    "name": "LiteSpeed",
+    "category": "server",
+    "patterns": [
+      { "type": "header", "key": "Server", "regex": "LiteSpeed" }
+    ],
+    "version_regex": "LiteSpeed/([\\d.]+)"
+  },
+  {
+    "name": "OpenResty",
+    "category": "server",
+    "patterns": [
+      { "type": "header", "key": "Server", "regex": "openresty" }
+    ],
+    "version_regex": "openresty/([\\d.]+)"
+  },
+  {
+    "name": "Apache Tomcat",
+    "category": "server",
+    "patterns": [
+      { "type": "header", "key": "Server", "regex": "Apache-Coyote|Tomcat" },
+      { "type": "body", "regex": "<title>Apache Tomcat" }
+    ],
+    "version_regex": "Tomcat/([\\d.]+)|Apache Tomcat/([\\d.]+)"
+  },
+  {
+    "name": "Varnish",
+    "category": "server",
+    "patterns": [
+      { "type": "header", "key": "Via", "regex": "varnish" },
+      { "type": "header", "key": "X-Varnish", "regex": "." }
+    ],
+    "version_regex": null
+  },
+  {
+    "name": "Express",
+    "category": "framework",
+    "patterns": [
+      { "type": "header", "key": "X-Powered-By", "regex": "Express" }
+    ],
+    "version_regex": null
+  },
+  {
+    "name": "Spring Boot",
+    "category": "framework",
+    "patterns": [
+      { "type": "header", "key": "X-Application-Context", "regex": "." },
+      { "type": "body", "regex": "Whitelabel Error Page" },
+      { "type": "cookie", "regex": "JSESSIONID" }
+    ],
+    "version_regex": null
+  },
+  {
+    "name": "Django",
+    "category": "framework",
+    "patterns": [
+      { "type": "header", "key": "X-Frame-Options", "regex": "SAMEORIGIN" },
+      { "type": "cookie", "regex": "csrftoken" },
+      { "type": "body", "regex": "csrfmiddlewaretoken" },
+      { "type": "header", "key": "Set-Cookie", "regex": "csrftoken=" }
+    ],
+    "version_regex": null
+  },
+  {
+    "name": "Flask",
+    "category": "framework",
+    "patterns": [
+      { "type": "header", "key": "Server", "regex": "Werkzeug" },
+      { "type": "cookie", "regex": "session=ey" }
+    ],
+    "version_regex": "Werkzeug/([\\d.]+)"
+  },
+  {
+    "name": "Laravel",
+    "category": "framework",
+    "patterns": [
+      { "type": "header", "key": "Set-Cookie", "regex": "laravel_session" },
+      { "type": "cookie", "regex": "laravel_session" },
+      { "type": "header", "key": "Set-Cookie", "regex": "XSRF-TOKEN" },
+      { "type": "body", "regex": "laravel" }
+    ],
+    "version_regex": null
+  },
+  {
+    "name": "Ruby on Rails",
+    "category": "framework",
+    "patterns": [
+      { "type": "header", "key": "X-Powered-By", "regex": "Phusion Passenger" },
+      { "type": "header", "key": "Set-Cookie", "regex": "_session_id=" },
+      { "type": "header", "key": "X-Runtime", "regex": "^[\\d.]+" },
+      { "type": "header", "key": "X-Request-Id", "regex": "[a-f0-9-]{36}" }
+    ],
+    "version_regex": null
+  },
+  {
+    "name": "ASP.NET",
+    "category": "framework",
+    "patterns": [
+      { "type": "header", "key": "X-Powered-By", "regex": "ASP\\.NET" },
+      { "type": "header", "key": "X-AspNet-Version", "regex": "." },
+      { "type": "header", "key": "X-AspNetMvc-Version", "regex": "." },
+      { "type": "cookie", "regex": "ASP\\.NET_SessionId" },
+      { "type": "body", "regex": "__VIEWSTATE" }
+    ],
+    "version_regex": "X-AspNet-Version:\\s*([\\d.]+)|X-AspNetMvc-Version:\\s*([\\d.]+)"
+  },
+  {
+    "name": "PHP",
+    "category": "language",
+    "patterns": [
+      { "type": "header", "key": "X-Powered-By", "regex": "PHP" },
+      { "type": "header", "key": "Set-Cookie", "regex": "PHPSESSID" },
+      { "type": "cookie", "regex": "PHPSESSID" },
+      { "type": "url", "regex": "\\.php(\\?|$)" }
+    ],
+    "version_regex": "PHP/([\\d.]+)"
+  },
+  {
+    "name": "Node.js",
+    "category": "language",
+    "patterns": [
+      { "type": "header", "key": "X-Powered-By", "regex": "Express|Node" }
+    ],
+    "version_regex": null
+  },
+  {
+    "name": "WordPress",
+    "category": "cms",
+    "patterns": [
+      { "type": "body", "regex": "wp-content" },
+      { "type": "body", "regex": "wp-includes" },
+      { "type": "meta", "key": "generator", "regex": "WordPress" },
+      { "type": "url", "regex": "/wp-admin|/wp-login\\.php" },
+      { "type": "body", "regex": "/wp-json/" },
+      { "type": "header", "key": "Link", "regex": "wp-json" }
+    ],
+    "version_regex": "WordPress[\\s]?([\\d.]+)"
+  },
+  {
+    "name": "Drupal",
+    "category": "cms",
+    "patterns": [
+      { "type": "header", "key": "X-Drupal-Cache", "regex": "." },
+      { "type": "header", "key": "X-Generator", "regex": "Drupal" },
+      { "type": "meta", "key": "generator", "regex": "Drupal" },
+      { "type": "body", "regex": "Drupal\\.settings" },
+      { "type": "body", "regex": "/sites/default/files" }
+    ],
+    "version_regex": "Drupal[\\s]?([\\d.]+)"
+  },
+  {
+    "name": "Joomla",
+    "category": "cms",
+    "patterns": [
+      { "type": "meta", "key": "generator", "regex": "Joomla" },
+      { "type": "body", "regex": "/media/jui/" },
+      { "type": "body", "regex": "Joomla!" },
+      { "type": "body", "regex": "/templates/system/" }
+    ],
+    "version_regex": "Joomla!?\\s*([\\d.]+)"
+  },
+  {
+    "name": "Magento",
+    "category": "cms",
+    "patterns": [
+      { "type": "cookie", "regex": "frontend=" },
+      { "type": "body", "regex": "Mage\\.Cookies" },
+      { "type": "body", "regex": "/skin/frontend/" },
+      { "type": "body", "regex": "mage/" },
+      { "type": "header", "key": "Set-Cookie", "regex": "frontend=" }
+    ],
+    "version_regex": "Magento/([\\d.]+)"
+  },
+  {
+    "name": "Shopify",
+    "category": "cms",
+    "patterns": [
+      { "type": "header", "key": "X-ShopId", "regex": "." },
+      { "type": "header", "key": "X-Shopify-Stage", "regex": "." },
+      { "type": "body", "regex": "cdn\\.shopify\\.com" },
+      { "type": "body", "regex": "Shopify\\.theme" }
+    ],
+    "version_regex": null
+  },
+  {
+    "name": "React",
+    "category": "library",
+    "patterns": [
+      { "type": "body", "regex": "data-reactroot" },
+      { "type": "body", "regex": "data-reactid" },
+      { "type": "body", "regex": "_reactRoot\\$" },
+      { "type": "body", "regex": "__NEXT_DATA__" },
+      { "type": "script", "regex": "react\\.production\\.min\\.js|react\\.development\\.js|react-dom" }
+    ],
+    "version_regex": "react@([\\d.]+)|react/([\\d.]+)"
+  },
+  {
+    "name": "Angular",
+    "category": "library",
+    "patterns": [
+      { "type": "body", "regex": "ng-version=" },
+      { "type": "body", "regex": "ng-app" },
+      { "type": "body", "regex": "ng-controller" },
+      { "type": "body", "regex": "ng-model" },
+      { "type": "script", "regex": "angular\\.min\\.js|angular\\.js" }
+    ],
+    "version_regex": "ng-version=\"([\\d.]+)\"|angular[/@ ]([\\d.]+)"
+  },
+  {
+    "name": "Vue.js",
+    "category": "library",
+    "patterns": [
+      { "type": "body", "regex": "data-v-[a-f0-9]+" },
+      { "type": "body", "regex": "__vue__" },
+      { "type": "body", "regex": "Vue\\.config" },
+      { "type": "script", "regex": "vue\\.min\\.js|vue\\.js|vue\\.global" }
+    ],
+    "version_regex": "vue[/@ ]([\\d.]+)|vue@([\\d.]+)"
+  },
+  {
+    "name": "jQuery",
+    "category": "library",
+    "patterns": [
+      { "type": "script", "regex": "jquery[.-]([\\d.]+)(\\.min)?\\.js" },
+      { "type": "script", "regex": "jquery\\.min\\.js|jquery\\.js" },
+      { "type": "body", "regex": "jQuery v" }
+    ],
+    "version_regex": "jquery[.-]([\\d.]+)|jQuery\\s+v([\\d.]+)|jQuery JavaScript Library v([\\d.]+)"
+  },
+  {
+    "name": "Bootstrap",
+    "category": "library",
+    "patterns": [
+      { "type": "script", "regex": "bootstrap\\.min\\.js|bootstrap\\.js|bootstrap\\.bundle" },
+      { "type": "body", "regex": "bootstrap\\.min\\.css|bootstrap\\.css" },
+      { "type": "body", "regex": "class=\"[^\"]*\\b(container|container-fluid|row|col-(?:xs|sm|md|lg|xl))\\b" }
+    ],
+    "version_regex": "bootstrap[/@ ]([\\d.]+)|Bootstrap v([\\d.]+)"
+  },
+  {
+    "name": "Next.js",
+    "category": "framework",
+    "patterns": [
+      { "type": "body", "regex": "__NEXT_DATA__" },
+      { "type": "body", "regex": "_next/static" },
+      { "type": "header", "key": "X-Powered-By", "regex": "Next\\.js" }
+    ],
+    "version_regex": "Next\\.js ([\\d.]+)|next/([\\d.]+)"
+  },
+  {
+    "name": "Nuxt.js",
+    "category": "framework",
+    "patterns": [
+      { "type": "body", "regex": "__NUXT__" },
+      { "type": "body", "regex": "_nuxt/" },
+      { "type": "body", "regex": "nuxt" }
+    ],
+    "version_regex": "nuxt/([\\d.]+)|nuxt@([\\d.]+)"
+  },
+  {
+    "name": "Cloudflare",
+    "category": "cdn",
+    "patterns": [
+      { "type": "header", "key": "Server", "regex": "cloudflare" },
+      { "type": "header", "key": "CF-RAY", "regex": "." },
+      { "type": "header", "key": "CF-Cache-Status", "regex": "." },
+      { "type": "cookie", "regex": "__cfduid|__cf_bm" }
+    ],
+    "version_regex": null
+  },
+  {
+    "name": "AWS CloudFront",
+    "category": "cdn",
+    "patterns": [
+      { "type": "header", "key": "Via", "regex": "CloudFront" },
+      { "type": "header", "key": "X-Amz-Cf-Id", "regex": "." },
+      { "type": "header", "key": "X-Amz-Cf-Pop", "regex": "." },
+      { "type": "header", "key": "Server", "regex": "CloudFront" }
+    ],
+    "version_regex": null
+  },
+  {
+    "name": "Akamai",
+    "category": "cdn",
+    "patterns": [
+      { "type": "header", "key": "X-Akamai-Transformed", "regex": "." },
+      { "type": "header", "key": "Server", "regex": "AkamaiGHost" },
+      { "type": "header", "key": "X-Akamai-Request-ID", "regex": "." }
+    ],
+    "version_regex": null
+  },
+  {
+    "name": "Fastly",
+    "category": "cdn",
+    "patterns": [
+      { "type": "header", "key": "Via", "regex": "varnish" },
+      { "type": "header", "key": "X-Served-By", "regex": "cache-" },
+      { "type": "header", "key": "X-Fastly-Request-ID", "regex": "." }
+    ],
+    "version_regex": null
+  },
+  {
+    "name": "Google Analytics",
+    "category": "analytics",
+    "patterns": [
+      { "type": "body", "regex": "google-analytics\\.com/analytics\\.js" },
+      { "type": "body", "regex": "googletagmanager\\.com" },
+      { "type": "body", "regex": "www\\.google-analytics\\.com/ga\\.js" },
+      { "type": "body", "regex": "UA-\\d{4,10}-\\d{1,4}" },
+      { "type": "body", "regex": "gtag\\(|_gaq\\.push" },
+      { "type": "body", "regex": "G-[A-Z0-9]{10}" }
+    ],
+    "version_regex": null
+  },
+  {
+    "name": "Wix",
+    "category": "cms",
+    "patterns": [
+      { "type": "body", "regex": "X-Wix-" },
+      { "type": "meta", "key": "generator", "regex": "Wix\\.com" },
+      { "type": "body", "regex": "static\\.wixstatic\\.com" },
+      { "type": "body", "regex": "wix-code-sdk" }
+    ],
+    "version_regex": null
+  },
+  {
+    "name": "Squarespace",
+    "category": "cms",
+    "patterns": [
+      { "type": "body", "regex": "squarespace\\.com" },
+      { "type": "body", "regex": "Squarespace" },
+      { "type": "header", "key": "Server", "regex": "Squarespace" }
+    ],
+    "version_regex": null
+  }
+]

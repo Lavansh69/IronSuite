@@ -1,0 +1,30 @@
+IronSuite 2.1.0 for Kali Linux amd64
+
+Use one installation method. Run the app as your normal desktop user.
+From the directory containing the downloaded file:
+
+Application menu installation
+  sudo apt update
+  sudo apt install ./ironsuite_2.1.0-1_amd64.deb
+  ironsuite --check
+  ironsuite
+
+Or find IronSuite in the application menu. To uninstall, run
+  sudo apt remove ironsuite
+
+Portable installation
+  sudo apt install default-jre
+  tar -xzf IronSuite-2.1.0-Linux-x64.tar.gz
+  cd IronSuite
+  ./run.sh --check
+  ./run.sh
+
+Requires a Java 17+ desktop runtime and X11 or XWayland.
+Extract the portable version to your Linux home folder on a Linux filesystem.
+If permissions were lost, run sh run.sh from inside the extracted folder.
+If the menu shortcut fails, run ironsuite in a terminal to see the error.
+
+Settings, certificates and history are stored in ~/.ironsuite on this OS.
+The default listener is 127.0.0.1 port 8080. No system proxy, certificate
+trust, firewall or startup settings are changed by the installer.
+Keep personal data and private keys out of public repositories.
